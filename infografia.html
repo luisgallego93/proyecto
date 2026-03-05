@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folleto: Lesiones Comunes y Pausas Activas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .brochure {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            height: 100%;
+        }
+        
+        .section {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .injuries-section {
+            background: #f8f9fa;
+            border-right: 2px dashed #dee2e6;
+        }
+        
+        .breaks-section {
+            background: #ffffff;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+            display: flex;
+            align-items: center;
+        }
+        
+        .injuries-section h2 {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+        
+        .breaks-section h2 {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+        
+        h2 i {
+            margin-right: 12px;
+        }
+        
+        .injury-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+        
+        .injury-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .injury-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .injury-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e74c3c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.4rem;
+        }
+        
+        h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+        }
+        
+        .injury-content p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .causes {
+            background: #fff5f5;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .causes h4 {
+            color: #e74c3c;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .benefit-card {
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #3498db;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            background: #e1f5fe;
+            transform: scale(1.03);
+        }
+        
+        .benefit-icon {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-section {
+            margin-top: 25px;
+        }
+        
+        .exercise-card {
+            background: #f8fff8;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #27ae60;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #27ae60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .recommendation {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+            border: 2px dashed #27ae60;
+        }
+        
+        .recommendation h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-content p {
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .injuries-section {
+                border-right: none;
+                border-bottom: 2px dashed #dee2e6;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="brochure">
+        <div class="header">
+            <h1>Lesiones Laborales y Pausas Activas</h1>
+            <p class="subtitle">Prevención de lesiones por trabajo repetitivo y posturas inadecuadas</p>
+        </div>
+        
+        <div class="content">
+            <div class="section injuries-section">
+                <h2><i class="fas fa-briefcase-medical"></i> Lesiones Comunes</h2>
+                
+                <div class="injury-card">
+                    <div class="injury-header">
+                        <div class="injury-icon">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                        <h3>Síndrome del Túnel Carpiano</h3>
+                    </div>
+                    <div class="injury-content">
+                        <p>Compresión del nervio mediano a nivel de la muñeca, causando dolor, entumecimiento y hormigueo en la mano.</p>
+                        <div class="causes">
+                            <h4>Causas principales:</h4>
+                            <p>Movimientos repetitivos de manos y muñecas, uso prolongado del teclado y mouse, vibraciones.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="injury-card">
+                    <div class="injury-header">
+                        <div class="injury-icon">
+                            <i class="fas fa-backward"></i>
+                        </div>
+                        <h3>Dolor Lumbar</h3>
+                    </div>
+                    <div class="injury-content">
+                        <p>Dolor en la parte baja de la espalda causado por posturas inadecuadas y sedentarismo.</p>
+                        <div class="causes">
+                            <h4>Causas principales:</h4>
+                            <p>Mala postura al sentarse, levantar objetos incorrectamente, permanecer sentado por largos periodos.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="injury-card">
+                    <div class="injury-header">
+                        <div class="injury-icon">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <h3>Tendinitis</h3>
+                    </div>
+                    <div class="injury-content">
+                        <p>Inflamación o irritación de un tendón, las cuerdas fibrosas que unen el músculo al hueso.</p>
+                        <div class="causes">
+                            <h4>Causas principales:</h4>
+                            <p>Movimientos repetitivos, sobreesfuerzo, mala técnica en actividades laborales.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="injury-card">
+                    <div class="injury-header">
+                        <div class="injury-icon">
+                            <i class="fas fa-head-side-virus"></i>
+                        </div>
+                        <h3>Dolor Cervical</h3>
+                    </div>
+                    <div class="injury-content">
+                        <p>Dolor y rigidez en el cuello, frecuentemente asociado con mala postura y estrés.</p>
+                        <div class="causes">
+                            <h4>Causas principales:</h4>
+                            <p>Posición incorrecta de la pantalla, estrés, dormir en mala posición, movimientos bruscos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section breaks-section">
+                <h2><i class="fas fa-heartbeat"></i> Pausas Activas</h2>
+                
+                <p>Las pausas activas son breves descansos durante la jornada laboral donde se realizan ejercicios específicos para prevenir lesiones y reducir la fatiga.</p>
+                
+                <h3 style="margin-top: 20px;">Beneficios de las Pausas Activas:</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h4>Reduce Fatiga Muscular</h4>
+                        <p>Alivia la tensión en músculos sobrecargados</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Mejora Concentración</h4>
+                        <p>Aumenta el flujo sanguíneo al cerebro</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h4>Reduce Estrés</h4>
+                        <p>Libera endorfinas y reduce tensión</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h4>Mejora Ambiente Laboral</h4>
+                        <p>Fomenta la integración del equipo</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-section">
+                    <h3>Ejercicios Recomendados:</h3>
+                    
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">
+                                <i class="fas fa-hands"></i>
+                            </div>
+                            <h4>Para Manos y Muñecas</h4>
+                        </div>
+                        <p>Realizar círculos con las muñecas, estirar los dedos, apretar y solentar puños. Repetir 10 veces cada ejercicio.</p>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">
+                                <i class="fas fa-undo-alt"></i>
+                            </div>
+                            <h4>Para Cuello y Hombros</h4>
+                        </div>
+                        <p>Inclinar la cabeza suavemente hacia cada hombro, girar lentamente el cuello, elevar y bajar hombros. Mantener cada posición 10 segundos.</p>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">
+                                <i class="fas fa-people-arrows"></i>
+                            </div>
+                            <h4>Para Espalda y Tronco</h4>
+                        </div>
+                        <p>De pie, estirar los brazos hacia arriba, inclinarse suavemente hacia los lados, girar el tronco suavemente. Repetir 5 veces cada movimiento.</p>
+                    </div>
+                </div>
+                
+                <div class="recommendation">
+                    <h3>¡Recomendación Importante!</h3>
+                    <p>Realiza pausas activas de 5-10 minutos cada 2 horas de trabajo. Estos breves descansos pueden prevenir hasta el 70% de las lesiones laborales.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <p><strong>GA6-230101507-AA4-EV01</strong> - Folleto de lesiones más comunes y pausas activas</p>
+                <p>La prevención es la mejor estrategia para mantener la salud laboral y mejorar la productividad</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+
